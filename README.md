@@ -37,6 +37,6 @@ This repository contains the code, data instructions, and result figures/tables 
 - `data/` — download links and descriptions for the five public datasets (Drug Reviews, IMDB, AG's News, SST2, CSQA). See [`data/README.md`](data/README.md).
 - `results/` — figures and tables of the manuscript and appendix.
 
-### Reproducing the experiments
+### About the experiments
 
 All scripts run with the environment in `src/requirements.txt` and are meant to be executed from inside `src/` (so that the bundled `adapters` and `torchbnn` packages are imported). Dataset and HuggingFace model locations are set through the `*_REGISTRY` constants at the top of each script; update them to the local copies of the datasets described in `data/README.md`.
