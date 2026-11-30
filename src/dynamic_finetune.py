@@ -34,10 +34,6 @@ def build_bh_peft_config(
     so ``r_A=8`` with RoBERTa-base (hidden_size=768) corresponds to
     ``reduction_factor=96``.
 
-    ``prior_sigma=1.0`` gives the standard Gaussian prior used at the initial
-    dynamic round (Eq. 27); the static method in Section 4.2.3 uses 0.1.  The KL
-    term below is computed explicitly, so these fields only describe the prior
-    statistics carried by the layers.
     """
     reduction_factor = hidden_size // r_A
     prior_kwargs = dict(prior_mu=prior_mu, prior_sigma=prior_sigma, delta=delta)
@@ -155,11 +151,7 @@ def expected_log_likelihood(
     device: Optional[torch.device] = None,
     reduction: str = "sum",
 ) -> float:
-    """Monte-Carlo estimate of E_q[sum_{i in D} log p(y_i | x_i, theta)] (Eq. 24).
-
-    Each forward pass samples one weight configuration from the Bayesian layers.
-    ``reduction="sum"`` matches Eq. (22); use ``"mean"`` for the per-example value.
-    """
+    """Monte-Carlo estimate of E_q[sum_{i in D} log p(y_i | x_i, theta)]."""
     device = device or next(model.parameters()).device
     model.eval()
     total_nll = 0.0
@@ -229,7 +221,7 @@ def train_dynamic_round(
     """Run one dynamic round (Step 2, Algorithm 1) and return epoch losses.
 
     The prior is ``N(0, I)`` when ``prior_posterior`` is None (round 1) and the
-    previous round's posterior otherwise (Eq. 27).  Returned epoch losses are the
+    previous round's posterior otherwise.  Returned epoch losses are the
     per-example negative ELBO ``sum_i NLL_i / N + KL / N``.
     """
     device = device or next(model.parameters()).device
