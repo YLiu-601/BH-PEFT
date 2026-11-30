@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environments / editors
+.venv/
+.workbuddy/
+.idea/
+
+# Model checkpoints and run outputs
+*.pt
+*.pth
+*.bin
+*.safetensors
+models/
+checkpoints/
+experiments/
+runs/
+outputs/
+*.log
