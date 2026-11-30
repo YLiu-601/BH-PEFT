@@ -179,7 +179,7 @@ if __name__ == "__main__":
     test_dataset = dataset_obj.load_data()[-1]
 
     if args.dataset == "csqa":
-        model = AutoModelForMultipleChoice.from_pretrained(base_model)
+        model = AutoModelForMultipleChoice.from_pretrained(base_model, num_labels=num_labels_map[args.dataset])
         collator = DataCollatorForMultipleChoice(tokenizer=tokenizer)
     else:
         id2label = dataset_obj.id2label() if hasattr(dataset_obj, "id2label") else None

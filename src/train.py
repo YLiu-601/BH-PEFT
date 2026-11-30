@@ -525,6 +525,7 @@ def build_model_and_tokenizer(
         model = AutoModelForMultipleChoice.from_pretrained(
             model_path,
             trust_remote_code=False,
+            num_labels=num_labels,
         )
 
     elif task_type == "regression":

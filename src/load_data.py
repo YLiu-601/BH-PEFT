@@ -266,7 +266,7 @@ class load_SST2_split():
         return trainDataset, validation_Dataset, test_Dataset
 
     def load_data2(self, test=False, train_index=0,
-                   round_sizes=[10, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120, 10240], replay_ratios=None):
+                   round_sizes=[10, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120], replay_ratios=None):
         """
         Arguments:
         - train_index: current round (0-based)
@@ -317,7 +317,7 @@ class load_SST2_split():
             self,
             test=False,
             train_index=0,
-            round_sizes=[10, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120, 10240],
+            round_sizes=[10, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120],
             replay_ratios=None,
             history_mode="current_only",  # "current_only" | "replay" | "cumulative" | "experience_replay"
             er_buffer_size=500,
