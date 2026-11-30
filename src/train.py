@@ -186,9 +186,10 @@ def get_num_labels_and_mappings(dataset_obj, train_dataset, task_type: str, task
         return 1, None, None
 
     if task_format == "multiple_choice":
-        id2label = {0: "A", 1: "B", 2: "C", 3: "D"}
+        # CommonsenseQA has five answer options (A-E).
+        id2label = {0: "A", 1: "B", 2: "C", 3: "D", 4: "E"}
         label2id = {v: k for k, v in id2label.items()}
-        return 4, id2label, label2id
+        return 5, id2label, label2id
 
     id2label = None
     label2id = None

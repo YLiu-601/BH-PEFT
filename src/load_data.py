@@ -485,14 +485,14 @@ class load_CSQA():
 
     def process_choices(self, choices_dict):
         """
-            Parse the OpenBookQA choices field and extract option texts and labels.
+            Parse the CommonsenseQA choices field and extract option texts and labels.
             """
         all_labels = []
         all_texts = []
 
         for choices in choices_dict:
-            labels = choices["label"]  # ['A', 'B', 'C', 'D']
-            texts = choices["text"]  # ["straw", "Glass", "Candle", "mailing tube"]
+            labels = choices["label"]  # CommonsenseQA: ['A', 'B', 'C', 'D', 'E']
+            texts = choices["text"]  # five option texts
             all_labels.append(labels)
             all_texts.append(texts)
 
@@ -500,7 +500,7 @@ class load_CSQA():
 
     def preprocess_function(self, examples):
         """
-        Process OpenBookQA data:
+        Process CommonsenseQA data:
         1. split the choices
         2. concatenate question + option
         3. tokenize
